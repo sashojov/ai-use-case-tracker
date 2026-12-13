@@ -38,6 +38,10 @@ Set in `.env` (never committed); names are listed in `.env.example`:
 - Route guards only shape the UI. Data access is enforced by RLS.
 - Managers can read every row, so "my" screens must also filter by `user_id`.
 
+## Dashboard
+
+Calculations are in `src/lib/stats.js`. Hours saved count only `In use`; AI tool usage counts every status except `Rejected`.
+
 ## Database tables
 
 Table names and columns are fixed. Do not rename them. Columns may be added.
