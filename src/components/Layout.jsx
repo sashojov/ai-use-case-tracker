@@ -17,9 +17,14 @@ function Layout() {
             My use cases
           </NavLink>
           {profile?.role === 'manager' && (
-            <NavLink to="/manager" className={linkClass}>
-              Review
-            </NavLink>
+            <>
+              <NavLink to="/manager" className={linkClass}>
+                Review
+              </NavLink>
+              <NavLink to="/dashboard" className={linkClass}>
+                Dashboard
+              </NavLink>
+            </>
           )}
           <span className="ml-auto text-sm text-slate-500">
             {profile?.full_name ?? session?.user.email}
