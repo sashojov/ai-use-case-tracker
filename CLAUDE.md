@@ -36,6 +36,7 @@ Set in `.env` (never committed); names are listed in `.env.example`:
 - `AuthProvider` holds the session and profile; read them with `useAuth()` from `src/lib/auth.js`.
 - Routes are in `src/App.jsx`. `GuestRoute` wraps login and sign-up; `ProtectedRoute` wraps signed-in pages, with `role="manager"` for manager pages.
 - Route guards only shape the UI. Data access is enforced by RLS.
+- Managers can read every row, so "my" screens must also filter by `user_id`.
 
 ## Database tables
 
