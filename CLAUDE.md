@@ -31,6 +31,12 @@ Set in `.env` (never committed); names are listed in `.env.example`:
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_PUBLISHABLE_KEY`
 
+## Auth and routing
+
+- `AuthProvider` holds the session and profile; read them with `useAuth()` from `src/lib/auth.js`.
+- Routes are in `src/App.jsx`. `GuestRoute` wraps login and sign-up; `ProtectedRoute` wraps signed-in pages, with `role="manager"` for manager pages.
+- Route guards only shape the UI. Data access is enforced by RLS.
+
 ## Database tables
 
 Table names and columns are fixed. Do not rename them. Columns may be added.
