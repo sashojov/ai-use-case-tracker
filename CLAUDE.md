@@ -17,6 +17,7 @@ src/pages/             route-level screens
 src/components/        reusable UI components
 src/lib/               shared code (supabaseClient.js)
 supabase/migrations/   numbered SQL migration files
+supabase/tests/        SQL security checks (run in the SQL Editor, rolled back)
 public/_redirects      Netlify SPA fallback: /* /index.html 200
 .claude/skills/        project skills for Claude Code
 ```
@@ -32,13 +33,22 @@ Set in `.env` (never committed); names are listed in `.env.example`:
 
 ## Database tables
 
-Table names are fixed. Do not rename them.
+Table names and columns are fixed. Do not rename them. Columns may be added.
 
-- `departments`
-- `profiles`
-- `use_cases`
+- `departments`: `id` uuid pk, `name` text
+- `profiles`: `id` uuid pk (references `auth.users`), `full_name` text, `department_id` uuid (references `departments`), `role` text (`employee` | `manager`, default `employee`), `created_at` timestamptz
+- `use_cases`: `id` uuid pk, `user_id` uuid (references `profiles`), `title` text required, `problem` text required, `ai_tool` text (`ChatGPT` | `Claude` | `Copilot` | `Gemini` | `Other`), `department_id` uuid (references `departments`), `hours_saved_per_week` numeric >= 0, `status` text (`Idea` | `Testing` | `In use` | `Rejected`, default `Idea`), `manager_comment` text, `created_at` timestamptz, `updated_at` timestamptz (set by trigger)
 
-Columns: **not recorded yet.** They come from the project spec, which is not in this repo. Get the spec from the user before writing a migration or code that depends on columns. Do not guess them.
+## Security model
+
+- RLS is on for every table.
+- Not logged in: can only read `departments` (the sign-up form needs it).
+- Employees: read their own profile and update its `full_name` and `department_id`; select, insert, update and delete only their own `use_cases`; never set `status` or `manager_comment`. New rows are always `Idea` with no comment.
+- Managers: also read all profiles and use cases, and change only `status` and `manager_comment` on others' rows.
+- Column rules are enforced by the trigger `private.guard_use_case()`. It skips manual edits in the Supabase dashboard.
+- Policies check the role with `private.is_manager()` (security definer) to avoid RLS recursion. Never query `profiles` directly inside a `profiles` policy.
+- Sign-up creates the profile from the `full_name` and `department_id` metadata. The role is never read from metadata.
+- After any schema or policy change, run `supabase/tests/security_checks.sql` and extend it to cover the change.
 
 ## Roles
 
