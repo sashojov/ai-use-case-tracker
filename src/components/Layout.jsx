@@ -18,7 +18,7 @@ function Layout() {
           </NavLink>
           {profile?.role === 'manager' && (
             <NavLink to="/manager" className={linkClass}>
-              Manager
+              Review
             </NavLink>
           )}
           <span className="ml-auto text-sm text-slate-500">
