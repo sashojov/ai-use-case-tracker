@@ -18,6 +18,7 @@ src/components/        reusable UI components
 src/lib/               shared code (supabaseClient.js)
 supabase/migrations/   numbered SQL migration files
 supabase/tests/        SQL security checks (run in the SQL Editor, rolled back)
+supabase/seeds/        demo data scripts (run by hand, not migrations)
 public/_redirects      Netlify SPA fallback: /* /index.html 200
 .claude/skills/        project skills for Claude Code
 ```
