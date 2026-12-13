@@ -9,7 +9,7 @@ function Layout() {
   const { profile, session } = useAuth()
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="flex-1 bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
           <span className="font-semibold">AI Use Case Tracker</span>
