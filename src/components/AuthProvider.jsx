@@ -22,7 +22,7 @@ function AuthProvider({ children }) {
     let cancelled = false
     supabase
       .from('profiles')
-      .select('full_name, role, departments(name)')
+      .select('full_name, role, department_id, departments(name)')
       .eq('id', userId)
       .single()
       .then(({ data, error }) => {

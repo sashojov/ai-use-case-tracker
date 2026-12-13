@@ -2,10 +2,11 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import GuestRoute from './components/GuestRoute.jsx'
 import Layout from './components/Layout.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
-import HomePage from './pages/HomePage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import ManagerPage from './pages/ManagerPage.jsx'
+import MyUseCasesPage from './pages/MyUseCasesPage.jsx'
 import SignupPage from './pages/SignupPage.jsx'
+import UseCaseFormPage from './pages/UseCaseFormPage.jsx'
 
 function App() {
   return (
@@ -16,7 +17,9 @@ function App() {
       </Route>
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<MyUseCasesPage />} />
+          <Route path="/use-cases/new" element={<UseCaseFormPage key="new" />} />
+          <Route path="/use-cases/:id/edit" element={<UseCaseFormPage />} />
           <Route element={<ProtectedRoute role="manager" />}>
             <Route path="/manager" element={<ManagerPage />} />
           </Route>

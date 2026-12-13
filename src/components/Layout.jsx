@@ -14,7 +14,7 @@ function Layout() {
         <nav className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
           <span className="font-semibold">AI Use Case Tracker</span>
           <NavLink to="/" end className={linkClass}>
-            Home
+            My use cases
           </NavLink>
           {profile?.role === 'manager' && (
             <NavLink to="/manager" className={linkClass}>
