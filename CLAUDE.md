@@ -68,12 +68,19 @@ Table names and columns are fixed. Do not rename them. Columns may be added.
 - `npm run build`: production build
 - `npm run preview`: serve the production build locally
 
+## Skills
+
+In `.claude/skills/`:
+
+- `ship-feature`: start a feature branch, verify it, open a pull request, merge and check the live site.
+- `new-dashboard-card`: add a number or table to the manager dashboard.
+
 ## Rules for Claude Code
 
 1. Security lives in the database (RLS + triggers), never only in the UI.
 2. Use only the anon/publishable key in the frontend. Never write or ask for the `service_role` key.
 3. Every schema change is a new numbered SQL file in `supabase/migrations/`. Never edit an applied migration.
-4. Work on a feature branch, never commit directly to `main`. Small commits with clear messages.
+4. Work on a `feature/<name>` branch and merge into `main` through a GitHub pull request. Never commit or merge to `main` locally. Small commits with clear messages.
 5. Ask before adding new dependencies. Explain options before writing triggers or policies.
 6. Run `npm run build` before saying a task is done.
 7. Update this file when the structure or rules change.
