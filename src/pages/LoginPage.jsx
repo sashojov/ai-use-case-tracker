@@ -44,6 +44,15 @@ function LoginPage() {
           {busy ? 'Logging in…' : 'Log in'}
         </button>
       </form>
+      <div className="mt-4 rounded-md border border-slate-200 bg-slate-50 p-3 text-sm">
+        <p className="font-medium">Demo manager account</p>
+        <p>
+          Email: <code>manager1@example.com</code>
+        </p>
+        <p>
+          Password: <code>manager1</code>
+        </p>
+      </div>
       <p className="mt-4 text-sm">
         No account?{' '}
         <Link to="/signup" className="text-indigo-700 underline">
